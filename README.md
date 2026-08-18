@@ -27,6 +27,13 @@ Copy `.env.example` values into `.env.local`:
 | `NEXT_PUBLIC_TOMTOM_API_KEY` | my.tomtom.com → SDK key |
 | `AGORA_APP_CERTIFICATE` | Agora console → project → Primary Certificate (server-only, never in client code) |
 
+## Google sign-in setup
+
+1. Google Cloud Console → APIs & Services → Credentials → **OAuth client ID** (Web application). Authorized redirect URI: `https://ekppwcbiorsbqhbgacdj.supabase.co/auth/v1/callback`
+2. Supabase dashboard → Auth → Providers → **Google**: enable, paste the Client ID + Secret
+3. Supabase dashboard → Auth → URL Configuration → **Redirect URLs**: add `http://localhost:3000/auth/callback`
+4. Sign-in flow is `signInWithGoogle()` → `/auth/callback` → session cookies. See `src/lib/auth/google.ts` (one-way contract: Google profile is read-only, never written back).
+
 ## Scripts
 
 - `npm run dev` — dev server

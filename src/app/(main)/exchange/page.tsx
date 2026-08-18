@@ -233,7 +233,7 @@ export default function ExchangePage() {
                 <label className="text-xs font-semibold text-muted-foreground">Condition</label>
                 <select
                   value={condition}
-                  onChange={(e) => setCondition(e.target.value as any)}
+                  onChange={(e) => setCondition(e.target.value as MarketplaceItem["condition"])}
                   className="mt-1 flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
                 >
                   <option value="Brand New">Brand New</option>
@@ -248,7 +248,7 @@ export default function ExchangePage() {
               <label className="text-xs font-semibold text-muted-foreground">Category</label>
               <select
                 value={category}
-                onChange={(e) => setCategory(e.target.value as any)}
+                onChange={(e) => setCategory(e.target.value as MarketplaceItem["category"])}
                 className="mt-1 flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
               >
                 <option value="Books & Notes">Books & Notes</option>

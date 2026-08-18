@@ -44,10 +44,8 @@ export default function CommunityDetailPage({
         if (fallback) setClub(fallback);
       }
       setLoading(false);
+      setIsJoined(getJoinedClubs().includes(resolvedParams.clubusername));
     });
-
-    const joined = getJoinedClubs();
-    setIsJoined(joined.includes(resolvedParams.clubusername));
   }, [resolvedParams.clubusername]);
 
   if (loading) {

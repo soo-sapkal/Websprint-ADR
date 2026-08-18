@@ -137,6 +137,24 @@ export async function updateUserProfile(updated: Partial<UserProfile>): Promise<
 // ------------------------------------------------------------------
 // FEED POSTS SERVICE
 // ------------------------------------------------------------------
+type PostRow = {
+  id: string;
+  user_id: string;
+  userdetails?: {
+    name?: string | null;
+    username?: string | null;
+    avatar_url?: string | null;
+    branch?: string | null;
+  } | null;
+  content?: string | null;
+  image_url?: string | null;
+  tags?: string[] | null;
+  community?: string | null;
+  likes_count?: number;
+  replies_count?: number;
+  created_at: string;
+};
+
 export async function getPosts(): Promise<Post[]> {
   const localPosts = getLocal<Post[]>(STORAGE_KEYS.POSTS, INITIAL_POSTS);
 
@@ -148,15 +166,15 @@ export async function getPosts(): Promise<Post[]> {
       .order("created_at", { ascending: false });
 
     if (!error && data && data.length > 0) {
-      const formatted: Post[] = data.map((p: any) => ({
+      const formatted: Post[] = data.map((p: PostRow) => ({
         id: p.id,
         user_id: p.user_id,
         author_name: p.userdetails?.name || "PCCOE Student",
         author_username: p.userdetails?.username || "student",
         author_avatar: p.userdetails?.avatar_url || CURRENT_USER.avatar_url,
         author_branch: p.userdetails?.branch || "Computer Dept",
-        content: p.content,
-        image_url: p.image_url,
+        content: p.content || "",
+        image_url: p.image_url ?? undefined,
         tags: p.tags || [],
         community: p.community || undefined,
         likes_count: p.likes_count || 0,

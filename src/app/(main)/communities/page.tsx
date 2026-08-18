@@ -18,8 +18,10 @@ export default function CommunitiesPage() {
   const categories = ["All", "Technical", "AI & ML", "Cybersecurity", "Cultural", "Social", "Robotics", "Leadership"];
 
   useEffect(() => {
-    getCommunities().then(setClubs);
-    setJoinedClubs(getJoinedClubs());
+    getCommunities().then((clubs) => {
+      setClubs(clubs);
+      setJoinedClubs(getJoinedClubs());
+    });
   }, []);
 
   const handleToggleJoin = (slug: string) => {

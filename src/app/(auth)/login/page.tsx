@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { COHORT_LOGO, CURRENT_USER } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
+import { signInWithGoogle } from "@/lib/auth/google";
 
 function LoginForm() {
   const router = useRouter();
@@ -48,7 +49,7 @@ function LoginForm() {
       localStorage.setItem("cohort_active_user", JSON.stringify(CURRENT_USER));
       router.push(nextRoute === "/login" ? "/home" : nextRoute);
       router.refresh();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.warn("Auth fallback:", err);
       localStorage.setItem("cohort_active_user", JSON.stringify(CURRENT_USER));
       router.push(nextRoute === "/login" ? "/home" : nextRoute);
@@ -58,13 +59,15 @@ function LoginForm() {
     }
   };
 
-  const handleGoogleSignIn = () => {
+  const handleGoogleSignIn = async () => {
     setLoading(true);
-    setTimeout(() => {
-      localStorage.setItem("cohort_active_user", JSON.stringify(CURRENT_USER));
-      router.push(nextRoute === "/login" ? "/home" : nextRoute);
-      router.refresh();
-    }, 400);
+    setError("");
+    try {
+      await signInWithGoogle(nextRoute);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Google sign-in failed");
+      setLoading(false);
+    }
   };
 
   return (

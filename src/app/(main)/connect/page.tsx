@@ -33,6 +33,7 @@ export default function ConnectPage() {
   const [user, setUser] = useState<UserProfile>(CURRENT_USER);
   const [searchQuery, setSearchQuery] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [now, setNow] = useState(() => Date.now());
 
   const loadMessages = async (peerId: string) => {
     const msgs = await getEphemeralMessages(peerId);
@@ -47,12 +48,15 @@ export default function ConnectPage() {
   };
 
   useEffect(() => {
-    getActiveUser().then(setUser);
-    loadMessages(selectedPeer.id);
+    getActiveUser().then((activeUser) => {
+      setUser(activeUser);
+      void loadMessages(selectedPeer.id);
+    });
 
     // Refresh every 1 second to update countdown timers and delete expired messages
     const interval = setInterval(() => {
-      loadMessages(selectedPeer.id);
+      setNow(Date.now());
+      void loadMessages(selectedPeer.id);
     }, 1000);
 
     return () => clearInterval(interval);
@@ -172,7 +176,6 @@ export default function ConnectPage() {
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 no-scrollbar">
           {messages.map((msg) => {
             const isMe = msg.sender_id === "u_dnyaneshwari";
-            const now = Date.now();
             const timeLeft = msg.expires_at ? Math.max(0, Math.ceil((msg.expires_at - now) / 1000)) : null;
 
             return (
