@@ -1,131 +1,111 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-
-import { createClient } from "@/lib/supabase/client";
+import { ArrowRight, ShieldCheck, Mail, Lock, User, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { COHORT_LOGO, CURRENT_USER } from "@/lib/constants";
 
 export default function SignupPage() {
   const router = useRouter();
-  const supabase = createClient();
-
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [branch, setBranch] = useState("Computer Engineering");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
 
-  async function handleSubmit(event: React.FormEvent) {
-    event.preventDefault();
-    setLoading(true);
-    setError(null);
-    setMessage(null);
-
-    if (password !== confirmPassword) {
-      setError("Passwords do not match.");
-      setLoading(false);
-      return;
-    }
-
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/home`,
-      },
-    });
-
-    setLoading(false);
-
-    if (error) {
-      setError(error.message);
-      return;
-    }
-
-    if (data.session) {
-      router.push("/home");
-      router.refresh();
-      return;
-    }
-
-    setMessage(
-      "Check your email for a verification link to activate your account.",
+  const handleSignup = (e: React.FormEvent) => {
+    e.preventDefault();
+    localStorage.setItem(
+      "cohort_active_user",
+      JSON.stringify({
+        ...CURRENT_USER,
+        name: name || CURRENT_USER.name,
+        email: email || CURRENT_USER.email,
+        branch,
+      })
     );
-  }
+    router.push("/home");
+  };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-2xl">Create your account</CardTitle>
-        <CardDescription>
-          Register with your college email to join your campus community.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="email">College email</Label>
+    <div className="flex min-h-screen w-full items-center justify-center bg-background px-4 py-12">
+      <div className="w-full max-w-md space-y-6 rounded-3xl border border-border bg-card p-8 shadow-xl">
+        <div className="flex items-center gap-3 justify-center mb-2">
+          <img src={COHORT_LOGO} alt="Cohort" className="size-10 object-contain" />
+          <span className="font-heading font-black text-xl">Cohort PCCOE</span>
+        </div>
+
+        <div className="text-center">
+          <h1 className="text-2xl font-extrabold font-heading">Register Student Account</h1>
+          <p className="text-xs text-muted-foreground mt-1">Join over 350+ peers across all departments</p>
+        </div>
+
+        <form onSubmit={handleSignup} className="space-y-3">
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground">Full Name</label>
             <Input
-              id="email"
-              type="email"
-              placeholder="you@college.edu"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Dnyaneshwari Ghorpade"
               required
-              autoComplete="email"
+              className="mt-1"
             />
           </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="password">Password</Label>
+
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground">College Email (@pccoepune.org)</label>
             <Input
-              id="password"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="first.last24@pccoepune.org"
+              required
+              className="mt-1"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground">Branch / Department</label>
+            <select
+              value={branch}
+              onChange={(e) => setBranch(e.target.value)}
+              className="mt-1 flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
+            >
+              <option value="Computer Engineering">Computer Engineering</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="AI & Data Science">AI & Data Science</option>
+              <option value="ENTC">ENTC</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Civil Engineering">Civil Engineering</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground">Create Password</label>
+            <Input
               type="password"
               value={password}
-              onChange={(event) => setPassword(event.target.value)}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
               required
-              autoComplete="new-password"
-              minLength={8}
+              className="mt-1"
             />
           </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="confirm-password">Confirm password</Label>
-            <Input
-              id="confirm-password"
-              type="password"
-              value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)}
-              required
-              autoComplete="new-password"
-            />
-          </div>
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
-          {message ? <p className="text-sm text-green-600">{message}</p> : null}
-          <Button type="submit" disabled={loading}>
-            {loading ? "Creating account..." : "Sign up"}
+
+          <Button type="submit" className="w-full mt-4 font-bold text-sm h-10 shadow-md">
+            Create Account & Enter
           </Button>
         </form>
-      </CardContent>
-      <CardFooter>
-        <p className="text-sm text-muted-foreground">
+
+        <p className="text-center text-xs text-muted-foreground">
           Already have an account?{" "}
-          <Link href="/login" className="underline hover:opacity-80">
+          <Link href="/login" className="font-bold text-primary hover:underline">
             Sign in
           </Link>
         </p>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 }
