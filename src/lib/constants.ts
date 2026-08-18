@@ -4,7 +4,7 @@ export interface Club {
   clubusername: string;
   tagline: string;
   description: string;
-  category: "Technical" | "AI & ML" | "Cybersecurity" | "Cultural" | "Social" | "Robotics" | "Leadership";
+  category: "Technical" | "AI & ML" | "Cybersecurity" | "Cultural" | "Social" | "Robotics" | "Leadership" | "Higher Studies";
   logolink: string;
   coverlink: string;
   members_count: number;
@@ -126,7 +126,7 @@ export interface CampusLocation {
   floor?: string;
   building: string;
   description: string;
-  coordinates: { x: number; y: number }; // Percentage for interactive map
+  coordinates: { x: number; y: number };
 }
 
 // -------------------------------------------------------------
@@ -158,8 +158,8 @@ export const AVATARS_GIRLS = [
   "https://res.cloudinary.com/dgd5sfnrq/image/upload/v1773073170/g10_hnhdmn.png",
 ];
 
-export const COHORT_LOGO = "https://res.cloudinary.com/dgd5sfnrq/image/upload/v1771391844/cohort-logo_g04wy2.png";
-export const BUDDY_IMAGE = "https://res.cloudinary.com/dgd5sfnrq/image/upload/v1771392771/buddy-removebg-preview_cwrfpd.png";
+export const COHORT_LOGO = "/assets/cohort-logo.png";
+export const BUDDY_IMAGE = "/assets/buddy.png";
 export const LOGIN_HERO_IMAGE = "https://res.cloudinary.com/dgd5sfnrq/image/upload/v1771391868/leftSideImage_eekf5p.png";
 
 // -------------------------------------------------------------
@@ -173,7 +173,7 @@ export const INITIAL_CLUBS: Club[] = [
     tagline: "Google Developer Groups on Campus",
     description: "GDGC PCCOE is a university-based community group for students interested in Google developer technologies. Students grow their knowledge in a peer-to-peer learning environment and build impactful solutions for our campus and local businesses.",
     category: "Technical",
-    logolink: "https://res.cloudinary.com/dgd5sfnrq/image/upload/v1770470337/gdgc_euo0ky.png",
+    logolink: "/assets/gdgc.png",
     coverlink: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&auto=format&fit=crop&q=80",
     members_count: 482,
     leads: "Chirag Ferwani & GDGC Core",
@@ -200,6 +200,30 @@ export const INITIAL_CLUBS: Club[] = [
         description: "Build modern Android UI components with Kotlin and Jetpack Compose.",
       },
     ],
+  },
+  {
+    id: "c_upsc",
+    clubtitle: "Higher Studies — UPSC / MPSC Cell",
+    clubusername: "upscmpsc",
+    tagline: "Civil Services & Public Administration Preparation",
+    description: "Guidance, mentorship, current affairs discussion circles, and guest lectures for students aspiring for Civil Services (UPSC CSE, MPSC State Services).",
+    category: "Higher Studies",
+    logolink: "/assets/higherstudies-upscmpsc.png",
+    coverlink: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1200&auto=format&fit=crop&q=80",
+    members_count: 210,
+    leads: "PCCOE Higher Studies Cell",
+  },
+  {
+    id: "c_cat",
+    clubtitle: "Higher Studies — CAT / GMAT Cell",
+    clubusername: "catgmat",
+    tagline: "MBA & Management Studies Aspirants",
+    description: "Comprehensive preparation for CAT, XAT, GMAT, GRE, and study abroad admissions with mock test series and alumni mentoring.",
+    category: "Higher Studies",
+    logolink: "/assets/higherstudies-catgmat.png",
+    coverlink: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&auto=format&fit=crop&q=80",
+    members_count: 185,
+    leads: "Management Cell Coordinators",
   },
   {
     id: "c2",
@@ -314,7 +338,7 @@ export const INITIAL_CLUBS: Club[] = [
     clubtitle: "NSS PCCOE",
     clubusername: "nss",
     tagline: "National Service Scheme Unit",
-    description: "'Not Me But You' - Government recognized youth community service, annual special rural camp, disaster relief readiness, and national integration.",
+    description: "'Not Me But You' - Government recognized youth community service, annual special rural camp, disaster relief readiness, and national integrity.",
     category: "Social",
     logolink: "https://res.cloudinary.com/dgd5sfnrq/image/upload/v1770470347/nss_zl4tv7.png",
     coverlink: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&auto=format&fit=crop&q=80",
@@ -343,7 +367,7 @@ export const CURRENT_USER: UserProfile = {
   name: "Dnyaneshwari Ghorpade",
   username: "dnyaneshwari.ghorpade24",
   email: "dnyaneshwari.ghorpade24@pccoepune.org",
-  avatar_url: AVATARS_GIRLS[0],
+  avatar_url: "/assets/user2.jpg",
   branch: "Computer Engineering",
   year: "Third Year (TE)",
   division: "B",
@@ -368,7 +392,7 @@ export const INITIAL_PEERS: UserProfile[] = [
     name: "Chirag Ferwani",
     username: "chiragferwani",
     email: "chirag.ferwani@pccoepune.org",
-    avatar_url: AVATARS_BOYS[0],
+    avatar_url: "/assets/user1.jpg",
     branch: "Computer Engineering",
     year: "Final Year (BE)",
     bio: "Building Cohort PCCOE. GDGC Lead. Full stack & mobile architecture engineer.",
@@ -382,7 +406,7 @@ export const INITIAL_PEERS: UserProfile[] = [
     name: "Shravan Kolhe",
     username: "shravankolhe",
     email: "shravan.kolhe@pccoepune.org",
-    avatar_url: AVATARS_BOYS[1],
+    avatar_url: "/assets/user4.jpg",
     branch: "Information Technology",
     year: "Third Year (TE)",
     bio: "Cybersecurity enthusiast | Bug hunter | CTF player @ OWASP PCCOE.",
@@ -396,7 +420,7 @@ export const INITIAL_PEERS: UserProfile[] = [
     name: "Felina Mathew",
     username: "felinamathew",
     email: "felina.mathew@pccoepune.org",
-    avatar_url: AVATARS_GIRLS[1],
+    avatar_url: "/assets/google-user1.jpg",
     branch: "AI & Data Science",
     year: "Third Year (TE)",
     bio: "Exploring Deep Learning & LLMs. AIMSA technical team member.",
@@ -410,7 +434,7 @@ export const INITIAL_PEERS: UserProfile[] = [
     name: "Shuja Mirza",
     username: "shujamirza",
     email: "shuja.mirza@pccoepune.org",
-    avatar_url: AVATARS_BOYS[2],
+    avatar_url: "/assets/google-user2.jpg",
     branch: "Computer Engineering",
     year: "Second Year (SE)",
     bio: "DSA enthusiast | Competitive Coder on LeetCode & Codeforces. ACM member.",
@@ -424,7 +448,7 @@ export const INITIAL_PEERS: UserProfile[] = [
     name: "Ananya Deshmukh",
     username: "ananyad",
     email: "ananya.deshmukh@pccoepune.org",
-    avatar_url: AVATARS_GIRLS[2],
+    avatar_url: "/assets/google-user3.jpg",
     branch: "Electronics & Telecommunication",
     year: "Third Year (TE)",
     bio: "IoT & Embedded hardware hacker. Working on autonomous drone flight controllers.",
@@ -438,7 +462,7 @@ export const INITIAL_PEERS: UserProfile[] = [
     name: "Aditya Patil",
     username: "adityapatil",
     email: "aditya.patil@pccoepune.org",
-    avatar_url: AVATARS_BOYS[3],
+    avatar_url: "/assets/google-user4.jpg",
     branch: "Mechanical Engineering",
     year: "Final Year (BE)",
     bio: "CAD / FEA modeling expert. Team Redline PCCOE Baja Racing chassis lead.",
@@ -458,7 +482,7 @@ export const INITIAL_POSTS: Post[] = [
     user_id: "u1",
     author_name: "Chirag Ferwani",
     author_username: "chiragferwani",
-    author_avatar: AVATARS_BOYS[0],
+    author_avatar: "/assets/user1.jpg",
     author_branch: "Computer Dept",
     content: "🚀 Excited to announce that **Cohort PCCOE v2.0** is officially live for all students! Check out the newly upgraded ephemeral chat on Connect, real-time campus marketplace, and interactive campus map.",
     image_url: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&auto=format&fit=crop&q=80",
@@ -474,7 +498,7 @@ export const INITIAL_POSTS: Post[] = [
         post_id: "p1",
         author_name: "Dnyaneshwari Ghorpade",
         author_username: "dnyaneshwari.ghorpade24",
-        author_avatar: AVATARS_GIRLS[0],
+        author_avatar: "/assets/user2.jpg",
         content: "Awesome work! The new UI and disappearing messages are super slick!",
         created_at: "5 minutes ago",
       },
@@ -483,7 +507,7 @@ export const INITIAL_POSTS: Post[] = [
         post_id: "p1",
         author_name: "Shravan Kolhe",
         author_username: "shravankolhe",
-        author_avatar: AVATARS_BOYS[1],
+        author_avatar: "/assets/user4.jpg",
         content: "Finally a single unified hub for all 30+ PCCOE student clubs. Great stuff 🔥",
         created_at: "2 minutes ago",
       },
@@ -494,7 +518,7 @@ export const INITIAL_POSTS: Post[] = [
     user_id: "u3",
     author_name: "Felina Mathew",
     author_username: "felinamathew",
-    author_avatar: AVATARS_GIRLS[1],
+    author_avatar: "/assets/google-user1.jpg",
     author_branch: "AI & DS Dept",
     content: "Looking for 2 teammates for the upcoming **Smart India Hackathon (SIH 2026)** internal college rounds. Specifically looking for someone with React Native or Backend experience. Drop a message on Connect!",
     tags: ["SIH2026", "Hackathon", "TeamBuilding"],
@@ -510,7 +534,7 @@ export const INITIAL_POSTS: Post[] = [
     user_id: "u4",
     author_name: "Shuja Mirza",
     author_username: "shujamirza",
-    author_avatar: AVATARS_BOYS[2],
+    author_avatar: "/assets/google-user2.jpg",
     author_branch: "Computer Dept",
     content: "ACM PCCOE Code Relay round 1 problem set has been released! Top 5 teams move directly to the campus finals. All the best to everyone participating tonight!",
     tags: ["CodeRelay", "ACM", "CompetitiveProgramming"],
@@ -644,7 +668,7 @@ export const INITIAL_NOTICES: HeadsUpNotice[] = [
     type: "Academics",
     department: "All",
     is_urgent: true,
-    action_url: "/dashboard/calendar",
+    action_url: "/calendar",
     action_label: "View Schedule",
     created_at: "2 hours ago",
   },
@@ -675,7 +699,7 @@ export const INITIAL_NOTICES: HeadsUpNotice[] = [
     type: "Events",
     department: "All",
     is_urgent: false,
-    action_url: "/dashboard/communities/gdgc",
+    action_url: "/communities/gdgc",
     action_label: "View Guidelines",
     created_at: "2 days ago",
   },
