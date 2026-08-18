@@ -7,7 +7,7 @@ A college social network + community platform + messaging app for PCCOE (clone o
 - **Next.js 16** (App Router, TypeScript, Turbopack) + Tailwind CSS v4 + shadcn/ui
 - **Supabase** — auth (college email), PostgreSQL, storage
 - **Agora Chat SDK** — realtime 1-to-1 messaging (typing, presence, read receipts)
-- **Mapbox GL** — interactive campus map
+- **TomTom Maps** (`@tomtom-org/maps-sdk`) — interactive campus map + search/geocoding
 - **Feed ranking** — rule-based scoring (interest match + engagement + recency), no AI
 
 ## Getting started
@@ -24,7 +24,7 @@ Copy `.env.example` values into `.env.local`:
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project settings |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase project settings → API |
 | `NEXT_PUBLIC_AGORA_APP_ID` | Agora console → Chat app |
-| `NEXT_PUBLIC_MAPBOX_TOKEN` | Mapbox account → tokens |
+| `NEXT_PUBLIC_TOMTOM_API_KEY` | my.tomtom.com → SDK key |
 
 ## Scripts
 
@@ -42,7 +42,7 @@ src/
 │   └── layout.tsx               # root layout: theme + chat + toast providers
 ├── components/
 │   ├── layout/                  # LeftSidebar, RightSidebar
-│   ├── map/                     # CampusMap (Mapbox wrapper)
+│   ├── map/                     # CampusMap (TomTom Maps SDK wrapper)
 │   └── ui/                      # shadcn/ui components
 ├── lib/
 │   ├── supabase/                # browser + server clients

@@ -1,9 +1,8 @@
 "use client";
 
-import mapboxgl from "mapbox-gl";
+import { TomTomConfig } from "@tomtom-org/maps-sdk/core";
+import { TomTomMap } from "@tomtom-org/maps-sdk/map";
 import { useEffect, useRef } from "react";
-
-import "mapbox-gl/dist/mapbox-gl.css";
 
 interface CampusMapProps {
   className?: string;
@@ -17,25 +16,30 @@ export function CampusMap({
   zoom = 15,
 }: CampusMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<mapboxgl.Map | null>(null);
+  const mapRef = useRef<TomTomMap | null>(null);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
+    const apiKey = process.env.NEXT_PUBLIC_TOMTOM_API_KEY ?? "";
 
-    const map = new mapboxgl.Map({
-      container: containerRef.current,
-      style: "mapbox://styles/mapbox/streets-v12",
-      center,
-      zoom,
+    // Global config also feeds the /services bundle (search, geocoding, routing).
+    TomTomConfig.instance.put({ apiKey });
+
+    const map = new TomTomMap({
+      apiKey,
+      mapLibre: {
+        container: containerRef.current,
+        center,
+        zoom,
+      },
     });
 
-    map.addControl(new mapboxgl.NavigationControl(), "top-right");
+    // Advanced markers/layers go through map.mapLibreMap.
     mapRef.current = map;
 
     return () => {
-      map.remove();
+      map.mapLibreMap.remove();
       mapRef.current = null;
     };
   }, [center, zoom]);
