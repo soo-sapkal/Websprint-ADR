@@ -13,6 +13,7 @@
     "@supabase/supabase-js": "^2.112.3",
     "@tomtom-org/maps-sdk": "^0.51.2",
     "agora-chat": "^1.4.0",
+    "agora-token": "^2.0.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.31.0",

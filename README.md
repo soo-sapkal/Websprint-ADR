@@ -25,6 +25,7 @@ Copy `.env.example` values into `.env.local`:
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase project settings → API |
 | `NEXT_PUBLIC_AGORA_APP_ID` | Agora console → Chat app |
 | `NEXT_PUBLIC_TOMTOM_API_KEY` | my.tomtom.com → SDK key |
+| `AGORA_APP_CERTIFICATE` | Agora console → project → Primary Certificate (server-only, never in client code) |
 
 ## Scripts
 

@@ -34,8 +34,18 @@ const ChatContext = createContext<ChatContextValue | null>(null);
 export function ChatProvider({ children }: { children: ReactNode }) {
   const connectionRef = useRef<ChatConnection | null>(null);
   const listenersRef = useRef<Set<(message: unknown) => void>>(new Set());
+  const userRef = useRef<string | null>(null);
   const [state, setState] = useState<ChatState>("idle");
   const [error, setError] = useState<string | null>(null);
+
+  const fetchAccessToken = useCallback(async (user: string) => {
+    const res = await fetch(`/api/agora-token?user=${encodeURIComponent(user)}`);
+    if (!res.ok) {
+      throw new Error("Failed to fetch chat token");
+    }
+    const data = (await res.json()) as { accessToken: string };
+    return data.accessToken;
+  }, []);
 
   const getConnection = useCallback(async () => {
     const existing = connectionRef.current;
@@ -58,24 +68,42 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       onTextMessage: (message: unknown) => {
         listenersRef.current.forEach((listener) => listener(message));
       },
+      onTokenWillExpire: async () => {
+        const user = userRef.current;
+        const conn = connectionRef.current;
+        if (!user || !conn) return;
+        try {
+          const token = await fetchAccessToken(user);
+          await conn.renewToken(token);
+        } catch {
+          setError("Chat token refresh failed");
+        }
+      },
     });
     connectionRef.current = connection;
     return connection;
-  }, []);
+  }, [fetchAccessToken]);
 
   const connect = useCallback(
     async (user: string, password?: string, accessToken?: string) => {
       const connection = await getConnection();
+      userRef.current = user;
       setState("connecting");
       setError(null);
-      await connection.open(
-        accessToken ? { user, accessToken } : { user, pwd: password },
-      );
+      if (accessToken) {
+        await connection.open({ user, accessToken });
+      } else if (password) {
+        await connection.open({ user, pwd: password });
+      } else {
+        const token = await fetchAccessToken(user);
+        await connection.open({ user, accessToken: token });
+      }
     },
-    [getConnection],
+    [getConnection, fetchAccessToken],
   );
 
   const disconnect = useCallback(() => {
+    userRef.current = null;
     connectionRef.current?.close();
     setState("disconnected");
   }, []);
@@ -103,6 +131,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     return () => {
+      userRef.current = null;
       connectionRef.current?.close();
       connectionRef.current = null;
     };
