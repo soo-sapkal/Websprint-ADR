@@ -140,3 +140,104 @@
 .glow-accent {
   box-shadow: 0 0 40px -10px hsl(var(--accent) / 0.3);
 }
+
+/* Floating Spider-Man overlay */
+.spidey-overlay-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.spidey-img {
+  position: absolute;
+  user-select: none;
+  opacity: 0.6;
+  mix-blend-mode: multiply;
+  animation: spidey-bob 5s ease-in-out infinite;
+}
+
+.dark .spidey-img {
+  mix-blend-mode: screen;
+}
+
+@keyframes spidey-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.spidey-1 {
+  top: 10px;
+  left: 120px;
+  width: 60px;
+  animation-delay: 0s;
+}
+
+.spidey-2 {
+  top: 15px;
+  right: 220px;
+  width: 50px;
+  animation-delay: 0.8s;
+}
+
+.spidey-3 {
+  top: 55%;
+  left: 24px;
+  width: 55px;
+  animation-delay: 1.6s;
+}
+
+.spidey-4 {
+  top: 40%;
+  right: 28px;
+  width: 65px;
+  animation-delay: 2.4s;
+}
+
+.spidey-5 {
+  bottom: 120px;
+  left: 60px;
+  width: 45px;
+  animation-delay: 3.2s;
+}
+
+.spidey-6 {
+  bottom: 90px;
+  right: 180px;
+  width: 55px;
+  animation-delay: 4s;
+}
+
+/* Interactive fluid background */
+.fluid-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: var(--background);
+}
+
+/* Static fallback for prefers-reduced-motion / no WebGL support */
+.fluid-static {
+  background:
+    radial-gradient(60rem 60rem at 12% 18%, hsl(257 100% 85% / 0.3), transparent 60%),
+    radial-gradient(55rem 55rem at 88% 22%, hsl(210 100% 88% / 0.3), transparent 60%),
+    radial-gradient(65rem 65rem at 72% 88%, hsl(257 100% 85% / 0.22), transparent 60%),
+    radial-gradient(50rem 50rem at 20% 80%, hsl(210 100% 90% / 0.26), transparent 60%),
+    var(--background);
+}
+
+.dark .fluid-static {
+  background:
+    radial-gradient(60rem 60rem at 12% 18%, hsl(257 90% 62% / 0.12), transparent 60%),
+    radial-gradient(55rem 55rem at 88% 22%, hsl(210 90% 65% / 0.12), transparent 60%),
+    radial-gradient(65rem 65rem at 72% 88%, hsl(257 90% 62% / 0.09), transparent 60%),
+    radial-gradient(50rem 50rem at 20% 80%, hsl(210 90% 68% / 0.1), transparent 60%),
+    var(--background);
+}

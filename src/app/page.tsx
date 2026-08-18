@@ -21,10 +21,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { COHORT_LOGO, INITIAL_CLUBS } from "@/lib/constants";
+import { LandingLoader } from "@/components/common/LandingLoader";
+import { FluidBackground } from "@/components/common/FluidBackground";
+import { SpiderOverlay } from "@/components/common/SpiderOverlay";
 
 export default function LandingPage() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [loadingComplete, setLoadingComplete] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   useEffect(() => {
@@ -69,10 +73,10 @@ export default function LandingPage() {
     },
     {
       icon: Flame,
-      title: "Study Break Arcade",
-      desc: "Play quick browser games like Classic Snake and Speed Typing challenges between grueling lecture blocks.",
-      link: "/arcade",
-      tag: "Fun",
+      title: "XD Media & Meme Feed",
+      desc: "Discover viral developer memes, Reddit tech highlights, and trending campus humor with quick swipe reels.",
+      link: "/xd",
+      tag: "Entertainment",
     },
   ];
 
@@ -96,7 +100,17 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary selection:text-primary-foreground">
+    <div className="relative min-h-screen text-foreground flex flex-col selection:bg-primary selection:text-primary-foreground">
+      {/* Interactive fluid background + floating stickers */}
+      <FluidBackground />
+      <SpiderOverlay />
+
+      <div className="relative z-10 flex min-h-screen flex-col">
+      {/* Video Loader Overlay */}
+      {!loadingComplete && (
+        <LandingLoader onLoadingComplete={() => setLoadingComplete(true)} />
+      )}
+
       {/* Top Navbar */}
       <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/80 backdrop-blur-md px-6 py-4">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
@@ -219,6 +233,8 @@ export default function LandingPage() {
           <span>CAMPUS SHOP</span>
           <span>•</span>
           <span>PCCOE MAPS</span>
+          <span>•</span>
+          <span>XD MEDIA FEED</span>
           <span>•</span>
         </div>
       </div>
@@ -375,6 +391,7 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
